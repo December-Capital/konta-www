@@ -313,6 +313,18 @@ under it, the same colour and frosted glass as the bar, the bar's thin rule betw
 another under the tabs, and rising with the bar when its rows fold (`--masthead-full`, `--tabs-h`
 from `site.js`).
 
+## Winter snow
+
+`assets/snow.js`, loaded after `site.js` on every page, lets snow fall over the site from
+1 December to 15 January by the visitor's clock, so nothing has to be taken down after the
+holidays. It draws on one canvas under the header, never takes the pointer, and stays off for
+anyone whose device asks for less motion, and in print. After twelve seconds on a page, snow
+starts to gather in uneven drifts on the tops of buttons and cards with a visible box (never on
+a bare rule), a few pixels at most and clear of their rounded corners; pressing a button shakes
+its snow off. It sets styles only through the CSSOM, so the CSP needs nothing new. The app, the
+demo and the consoles are other sites and never get it. To take it out early, remove the script
+line from the pages (`grep -rl snow.js`).
+
 ## Fonts
 
 Literata for headings, IBM Plex Sans for everything else. Both cover Latin Extended and Cyrillic,
