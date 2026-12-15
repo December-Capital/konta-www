@@ -752,7 +752,21 @@
     }
     var r = rounding('half_away_from_zero', 2);
     var salary = window.KontaSalary;
-    var general = { profitRate: rules.profitRate, ivaoRate: rules.ivaoRate, ivaoCeiling: rules.ivaoCeiling, payroll: salary.rules(rules.payroll) };
+    // One set of rules a year (tools/instrumente.py); the form's radios choose the year, and
+    // assets/site.js has already checked the reader's own.
+    var known = Object.keys(rules.years).sort();
+    var byYear = {};
+    known.forEach(function (year) {
+      var y = rules.years[year];
+      byYear[year] = {
+        park: y,
+        general: { profitRate: y.profitRate, ivaoRate: y.ivaoRate, ivaoCeiling: y.ivaoCeiling, payroll: salary.rules(y.payroll) },
+      };
+    });
+    function chosen() {
+      var pick = form.querySelector('input[name="year"]:checked');
+      return pick && byYear[pick.value] ? byYear[pick.value] : byYear[known[known.length - 1]];
+    }
 
     function show() {
       var sum = parse(revenue.value, lang);
@@ -773,8 +787,9 @@
       if (bad) return;
 
       var regime = form.querySelector('[name="regime"]:checked').value;
-      var park = itPark(sum, people, fraction(rules.rate), bani(rules.minimum), r);
-      var std = generalRegime({ revenue: sum, salaries: paid, costs: other, employees: people, personal: personal.checked, regime: regime }, general, salary, r);
+      var year = chosen();
+      var park = itPark(sum, people, fraction(year.park.rate), bani(year.park.minimum), r);
+      var std = generalRegime({ revenue: sum, salaries: paid, costs: other, employees: people, personal: personal.checked, regime: regime }, year.general, salary, r);
       out('social', format(std.social, lang));
       out('medical', format(std.medical, lang));
       out('incomeTax', format(std.incomeTax, lang));

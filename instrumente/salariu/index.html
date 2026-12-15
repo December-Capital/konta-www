@@ -3,29 +3,29 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title data-t="sal.meta.title">Calculator de salariu 2026: din brut în net · Konta</title>
-    <meta name="description" data-t="sal.meta.description" content="Din salariul brut, cât primește angajatul și cât plătește angajatorul într-o lună din 2026: prima medicală, scutirile, impozitul pe venit, contribuția socială. Fiecare valoare din registrul public, cu actul ei." />
+    <title data-t="sal.meta.title">Calculator de salariu 2026 și 2027: din brut în net · Konta</title>
+    <meta name="description" data-t="sal.meta.description" content="Din salariul brut, cât primește angajatul și cât plătește angajatorul într-o lună din 2026 sau 2027: prima medicală, scutirile, impozitul pe venit, contribuția socială. Fiecare valoare din registrul public, cu actul ei." />
     <link rel="canonical" href="https://konta.md/instrumente/salariu/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Konta" />
     <meta property="og:locale" content="ro_MD" />
     <meta property="og:url" content="https://konta.md/instrumente/salariu/" />
-    <meta property="og:title" content="Calculator de salariu 2026: din brut în net · Konta" />
-    <meta property="og:description" content="Din salariul brut, cât primește angajatul și cât plătește angajatorul într-o lună din 2026: prima medicală, scutirile, impozitul pe venit, contribuția socială. Fiecare valoare din registrul public, cu actul ei." />
+    <meta property="og:title" content="Calculator de salariu 2026 și 2027: din brut în net · Konta" />
+    <meta property="og:description" content="Din salariul brut, cât primește angajatul și cât plătește angajatorul într-o lună din 2026 sau 2027: prima medicală, scutirile, impozitul pe venit, contribuția socială. Fiecare valoare din registrul public, cu actul ei." />
     <meta property="og:image" content="https://konta.md/assets/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" data-t="og.image.alt" content="Konta · contabilitate pentru companiile din Moldova" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Calculator de salariu 2026: din brut în net · Konta" />
-    <meta name="twitter:description" content="Din salariul brut, cât primește angajatul și cât plătește angajatorul într-o lună din 2026: prima medicală, scutirile, impozitul pe venit, contribuția socială. Fiecare valoare din registrul public, cu actul ei." />
+    <meta name="twitter:title" content="Calculator de salariu 2026 și 2027: din brut în net · Konta" />
+    <meta name="twitter:description" content="Din salariul brut, cât primește angajatul și cât plătește angajatorul într-o lună din 2026 sau 2027: prima medicală, scutirile, impozitul pe venit, contribuția socială. Fiecare valoare din registrul public, cu actul ei." />
     <meta name="theme-color" content="#f7f5f1" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#2b2b32" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/assets/favicon.png" type="image/png" />
     <link rel="icon" href="/assets/favicon-dark.png" type="image/png" media="(prefers-color-scheme: dark)" />
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
     <link rel="stylesheet" href="/assets/fonts.css?v=5" />
-    <link rel="stylesheet" href="/assets/site.css?v=25" />
+    <link rel="stylesheet" href="/assets/site.css?v=26" />
     <link rel="stylesheet" href="/assets/salary.css?v=6" />
     <link rel="stylesheet" href="/assets/instrumente.css?v=9" />
     <script>
@@ -76,7 +76,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Calculator de salariu 2026",
+          "name": "Calculator de salariu 2026 și 2027",
           "item": "https://konta.md/instrumente/salariu/"
         }
       ]
@@ -166,8 +166,8 @@
 
       <section class="hero hero--page">
         <div class="shell">
-          <h1 data-t="sal.title">Calculator de salariu 2026</h1>
-          <p class="hero__lead" data-t="sal.lead">Din salariul brut, cât primește angajatul și cât plătește angajatorul într-o lună din 2026. Fiecare valoare vine din registrul public din care calculează și aplicația Konta, cu actul normativ din care este luată.</p>
+          <h1 data-t="sal.title">Calculator de salariu 2026 și 2027</h1>
+          <p class="hero__lead" data-t="sal.lead">Din salariul brut, cât primește angajatul și cât plătește angajatorul într-o lună din 2026 sau 2027. Fiecare valoare vine din registrul public din care calculează și aplicația Konta, cu actul normativ din care este luată.</p>
           <p class="updated" data-t="sal.review">Valorile sunt încă în verificare la un contabil autorizat.</p>
         </div>
       </section>
@@ -175,6 +175,10 @@
       <section class="band band--quiet">
         <div class="shell calc">
           <form class="calc__form" data-salary novalidate>
+            <fieldset class="years">
+              <legend class="years__label" data-t="year.label">Anul</legend>
+              <!-- years:pick -->
+            </fieldset>
             <div class="field">
               <label for="gross" data-t="sal.gross">Salariul brut lunar, în lei</label>
               <input id="gross" name="gross" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="10000" aria-describedby="gross-hint gross-error" />
@@ -257,7 +261,7 @@
           <h2 data-t="sal.check.h">Verificat cu aplicația Konta</h2>
           <p data-t="sal.check.p1">Calculatorul de pe această pagină și calculul salariilor din aplicația Konta sunt două programe separate. Amândouă trec aceleași {count:cases} exemple, {count:months} de luni în total, dintr-un singur fișier public al registrului. Primul este exemplul publicat de SFS, cel de alături: brut {out:gross}, primă {out:medical}, scutire {out:exemption}, venit impozabil {out:taxable}, impozit {out:incomeTax}, net {out:net}.</p>
           <p data-t="sal.check.p2">Dacă cele două ar da rezultate diferite, fie și cu un ban, pagina nu s-ar publica. Sumele se socotesc în bani întregi, fără numere cu virgulă mobilă.</p>
-          <p><a href="https://github.com/December-Capital/konta-rulebook/blob/{commit}/vectors/payroll-md-2026.json" rel="noopener" data-t="sal.check.link">Deschideți fișierul cu exemple</a></p>
+          <p><a href="https://github.com/December-Capital/konta-rulebook/tree/{commit}/vectors" rel="noopener" data-t="sal.check.link">Deschideți fișierele cu exemple</a></p>
         </div>
       </section>
 
@@ -282,8 +286,9 @@
           </div>
           <div class="ruleset">
             <div class="ruleset__head">
-              <span class="ruleset__title">md-2026</span>
+              <span class="ruleset__title">{setid}</span>
               <span class="ruleset__state" data-t="sal.values.state">În verificare</span>
+              <span hidden data-t="set.prov" data-word>provizoriu</span>
             </div>
             <table class="calc__values">
               <thead>
@@ -296,17 +301,17 @@
               <tbody>
                 <tr>
                   <td data-t="sal.v.tax">Impozitul pe venit</td>
-                  <td class="rate">{rate:tax}</td>
+                  <td class="rate">{rate:tax}{prov:tax}</td>
                   <td class="calc__act">{act:payroll.income_tax.rate}</td>
                 </tr>
                 <tr>
                   <td data-t="sal.v.cnam">Prima de asigurare medicală, reținută de la angajat</td>
-                  <td class="rate">{rate:cnam}</td>
+                  <td class="rate">{rate:cnam}{prov:cnam}</td>
                   <td class="calc__act">{act:payroll.cnam.employee_rate}</td>
                 </tr>
                 <tr>
                   <td data-t="sal.v.cnas">Contribuția de asigurări sociale, plătită de angajator</td>
-                  <td class="rate">{rate:cnas}</td>
+                  <td class="rate">{rate:cnas}{prov:cnas}</td>
                   <td class="calc__act">{act:payroll.cnas.employer_rate}</td>
                 </tr>
                 <tr>
@@ -342,8 +347,8 @@
               </tbody>
             </table>
             <div class="ruleset__foot">
-              <p data-t="sal.values.note">Valorile sunt cele din setul md-2026 al registrului public konta-rulebook, citite când a fost publicată pagina. Un contabil autorizat le verifică acum și încă nu le-a aprobat. Le puteți verifica singur, rând cu rând, fiecare cu actul din care vine.</p>
-              <a href="https://github.com/December-Capital/konta-rulebook/blob/{commit}/data/2026/md-2026.json" rel="noopener" data-t="sal.values.link">Deschideți setul md-2026</a>
+              <p data-t="sal.values.note">Valorile sunt cele din setul {setid} al registrului public konta-rulebook, citite când a fost publicată pagina. Un contabil autorizat le verifică acum și încă nu le-a aprobat. Le puteți verifica singur, rând cu rând, fiecare cu actul din care vine.</p>
+              <a href="https://github.com/December-Capital/konta-rulebook/tree/{commit}/data" rel="noopener" data-t="sal.values.link">Deschideți seturile registrului</a>
             </div>
           </div>
         </div>
@@ -413,6 +418,6 @@
     <script src="/assets/site.js?v=13"></script>
     <script src="/assets/snow.js?v=1"></script>
     <script src="/assets/roll.js?v=1"></script>
-    <script src="/assets/salary.js?v=3"></script>
+    <script src="/assets/salary.js?v=4"></script>
   </body>
 </html>

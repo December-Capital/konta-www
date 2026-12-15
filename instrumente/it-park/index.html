@@ -3,29 +3,29 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title data-t="itp.meta.title">Calculator IT Park sau regim general 2026 · Konta</title>
-    <meta name="description" data-t="itp.meta.description" content="Impozitele unei luni din 2026 în IT Park și în regimul general, cu aceleași vânzări și salarii, din registrul public konta-rulebook." />
+    <title data-t="itp.meta.title">Calculator IT Park sau regim general 2026 și 2027 · Konta</title>
+    <meta name="description" data-t="itp.meta.description" content="Impozitele unei luni din 2026 sau 2027 în IT Park și în regimul general, cu aceleași vânzări și salarii, din registrul public konta-rulebook." />
     <link rel="canonical" href="https://konta.md/instrumente/it-park/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Konta" />
     <meta property="og:locale" content="ro_MD" />
     <meta property="og:url" content="https://konta.md/instrumente/it-park/" />
-    <meta property="og:title" content="Calculator IT Park sau regim general 2026 · Konta" />
-    <meta property="og:description" content="Impozitele unei luni din 2026 în IT Park și în regimul general, cu aceleași vânzări și salarii, din registrul public konta-rulebook." />
+    <meta property="og:title" content="Calculator IT Park sau regim general 2026 și 2027 · Konta" />
+    <meta property="og:description" content="Impozitele unei luni din 2026 sau 2027 în IT Park și în regimul general, cu aceleași vânzări și salarii, din registrul public konta-rulebook." />
     <meta property="og:image" content="https://konta.md/assets/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" data-t="og.image.alt" content="Konta · contabilitate pentru companiile din Moldova" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Calculator IT Park sau regim general 2026 · Konta" />
-    <meta name="twitter:description" content="Impozitele unei luni din 2026 în IT Park și în regimul general, cu aceleași vânzări și salarii, din registrul public konta-rulebook." />
+    <meta name="twitter:title" content="Calculator IT Park sau regim general 2026 și 2027 · Konta" />
+    <meta name="twitter:description" content="Impozitele unei luni din 2026 sau 2027 în IT Park și în regimul general, cu aceleași vânzări și salarii, din registrul public konta-rulebook." />
     <meta name="theme-color" content="#f7f5f1" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#2b2b32" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/assets/favicon.png" type="image/png" />
     <link rel="icon" href="/assets/favicon-dark.png" type="image/png" media="(prefers-color-scheme: dark)" />
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
     <link rel="stylesheet" href="/assets/fonts.css?v=5" />
-    <link rel="stylesheet" href="/assets/site.css?v=25" />
+    <link rel="stylesheet" href="/assets/site.css?v=26" />
     <link rel="stylesheet" href="/assets/salary.css?v=6" />
     <link rel="stylesheet" href="/assets/instrumente.css?v=9" />
     <script>
@@ -76,7 +76,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "IT Park sau regimul general, 2026",
+          "name": "IT Park sau regimul general, 2026 și 2027",
           "item": "https://konta.md/instrumente/it-park/"
         }
       ]
@@ -166,8 +166,8 @@
 
       <section class="hero hero--page">
         <div class="shell">
-          <h1 data-t="itp.title">IT Park sau regimul general, 2026</h1>
-          <p class="hero__lead" data-t="itp.lead">Cât plătește firma într-o lună ca rezident al unui parc IT și cât ar plăti în regimul general, cu aceleași vânzări și aceleași salarii. În parc plătește {val:2026:itpark.single_tax.rate} din venitul din vânzări, dar nu mai puțin de {val:2026:itpark.single_tax.min_per_employee_monthly} lei pentru fiecare angajat.</p>
+          <h1 data-t="itp.title">IT Park sau regimul general, 2026 și 2027</h1>
+          <p class="hero__lead" data-t="itp.lead">Cât plătește firma într-o lună ca rezident al unui parc IT și cât ar plăti în regimul general, cu aceleași vânzări și aceleași salarii. În parc plătește {val:each:itpark.single_tax.rate} din venitul din vânzări, dar nu mai puțin de {val:each:itpark.single_tax.min_per_employee_monthly} lei pentru fiecare angajat.</p>
           <p class="updated" data-t="tools.review">Valorile sunt încă în verificare la un contabil autorizat.</p>
         </div>
       </section>
@@ -175,6 +175,10 @@
       <section class="band band--quiet">
         <div class="shell calc" data-tool="itpark">
           <form class="calc__form" novalidate>
+            <fieldset class="years">
+              <legend class="years__label" data-t="year.label">Anul</legend>
+              <!-- years:pick -->
+            </fieldset>
             <div class="field">
               <label for="revenue" data-t="itp.revenue">Venitul din vânzări în lună, în lei</label>
               <input id="revenue" name="revenue" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="100000" />
@@ -205,11 +209,11 @@
               <legend data-t="itp.regime">Impozitul pe venit al firmei în regimul general</legend>
               <label class="calc__check">
                 <input type="radio" name="regime" value="profit" checked />
-                <span data-t="itp.regime.profit">{val:2026:tax.profit.standard_rate} din profit</span>
+                <span data-t="itp.regime.profit">{val:each:tax.profit.standard_rate} din profit</span>
               </label>
               <label class="calc__check">
                 <input type="radio" name="regime" value="ivao" />
-                <span data-t="itp.regime.ivao">IVAO: {val:2026:tax.profit.ivao_rate} din venit, pentru un venit de până la {val:2026:tax.profit.ivao_revenue_ceiling} lei pe an</span>
+                <span data-t="itp.regime.ivao">IVAO: {val:each:tax.profit.ivao_rate} din venit, pentru un venit de până la {val:each:tax.profit.ivao_revenue_ceiling} lei pe an</span>
               </label>
             </fieldset>
             <noscript><p class="calc__hint" data-t="tools.noscript">Calculatorul are nevoie de JavaScript. Fără el, regulile și valorile de mai jos rămân de citit.</p></noscript>
@@ -229,35 +233,35 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <th scope="row" data-t="itp.out.social">Contribuția de asigurări sociale a angajatorului, {val:2026:payroll.cnas.employer_rate}</th>
+                    <th scope="row" data-t="itp.out.social">Contribuția de asigurări sociale a angajatorului, {val:each:payroll.cnas.employer_rate}</th>
                     <td data-out="social">–</td>
                     <td>–</td>
                   </tr>
                   <tr>
-                    <th scope="row" data-t="itp.out.medical">Primele de asigurare medicală, {val:2026:payroll.cnam.employee_rate}, reținute din salarii</th>
+                    <th scope="row" data-t="itp.out.medical">Primele de asigurare medicală, {val:each:payroll.cnam.employee_rate}, reținute din salarii</th>
                     <td data-out="medical">–</td>
                     <td>–</td>
                   </tr>
                   <tr>
-                    <th scope="row" data-t="itp.out.incometax">Impozitul pe venit din salarii, {val:2026:payroll.income_tax.rate}, reținut</th>
+                    <th scope="row" data-t="itp.out.incometax">Impozitul pe venit din salarii, {val:each:payroll.income_tax.rate}, reținut</th>
                     <td data-out="incomeTax">–</td>
                     <td>–</td>
                   </tr>
                   <tr>
                     <th scope="row">
-                      <span data-el="company-profit" data-t="itp.out.profit">Impozitul pe venit al firmei, {val:2026:tax.profit.standard_rate} din profit</span>
-                      <span data-el="company-ivao" hidden data-t="itp.out.ivao">IVAO, {val:2026:tax.profit.ivao_rate} din venit</span>
+                      <span data-el="company-profit" data-t="itp.out.profit">Impozitul pe venit al firmei, {val:each:tax.profit.standard_rate} din profit</span>
+                      <span data-el="company-ivao" hidden data-t="itp.out.ivao">IVAO, {val:each:tax.profit.ivao_rate} din venit</span>
                     </th>
                     <td data-out="company">–</td>
                     <td>–</td>
                   </tr>
                   <tr>
-                    <th scope="row" data-t="itp.out.share">Impozitul unic, {val:2026:itpark.single_tax.rate} din venit</th>
+                    <th scope="row" data-t="itp.out.share">Impozitul unic, {val:each:itpark.single_tax.rate} din venit</th>
                     <td>–</td>
                     <td data-out="share">–</td>
                   </tr>
                   <tr>
-                    <th scope="row" data-t="itp.out.floor">Minimul impozitului unic, {val:2026:itpark.single_tax.min_per_employee_monthly} lei pentru fiecare angajat</th>
+                    <th scope="row" data-t="itp.out.floor">Minimul impozitului unic, {val:each:itpark.single_tax.min_per_employee_monthly} lei pentru fiecare angajat</th>
                     <td>–</td>
                     <td data-out="floor">–</td>
                   </tr>
@@ -271,8 +275,8 @@
             </div>
             <p class="calc__capped" data-el="by-floor" hidden data-t="itp.byfloor">În IT Park se plătește minimul, fiindcă este mai mare decât cota din venit.</p>
             <p class="calc__capped" data-el="loss" hidden data-t="itp.loss">În regimul general firma are pierdere, deci nu plătește impozit pe profit.</p>
-            <p class="calc__capped" data-el="over-ivao" hidden data-t="itp.overivao">Cu acest venit firma trece de {val:2026:tax.profit.ivao_revenue_ceiling} lei pe an și nu poate aplica IVAO.</p>
-            <p class="calc__capped" data-el="capped" hidden data-t="itp.capped">Salariul unui angajat trece de {val:2026:payroll.income_tax.personal_deduction_income_cap} lei pe an, așa că el nu are scutirea personală.</p>
+            <p class="calc__capped" data-el="over-ivao" hidden data-t="itp.overivao">Cu acest venit firma trece de {val:each:tax.profit.ivao_revenue_ceiling} lei pe an și nu poate aplica IVAO.</p>
+            <p class="calc__capped" data-el="capped" hidden data-t="itp.capped">Salariul unui angajat trece de {val:each:payroll.income_tax.personal_deduction_income_cap} lei pe an, așa că el nu are scutirea personală.</p>
           </div>
         </div>
       </section>
@@ -280,10 +284,10 @@
       <section class="band band--quiet">
         <div class="shell prose">
           <h2 data-t="tools.how.h">Cum se calculează</h2>
-          <p data-t="itp.how.p1">Impozitul unic este cota din venitul din vânzări al lunii, dar nu mai puțin decât minimul înmulțit cu numărul de angajați. Minimul pe angajat este 30% din salariul mediu lunar pe economie prognozat pentru anul respectiv: 30% din {val:2026:payroll.average_wage.forecast_monthly} lei.</p>
+          <p data-t="itp.how.p1">Impozitul unic este cota din venitul din vânzări al lunii, dar nu mai puțin decât minimul înmulțit cu numărul de angajați. Minimul pe angajat este 30% din salariul mediu lunar pe economie prognozat pentru anul respectiv: 30% din {val:each:payroll.average_wage.forecast_monthly} lei.</p>
           <p data-t="itp.how.p2">Impozitul unic ține loc de impozitul pe venit al firmei, de impozitul pe venit din salarii, de contribuțiile de asigurări sociale și de primele de asigurare medicală; după SFS, și de impozitele locale, de impozitul pe bunurile imobiliare și de taxa pentru drumuri. TVA se plătește separat.</p>
-          <p data-t="itp.how.p4">În regimul general, salariile se impozitează ca în calculatorul de salariu: angajatorul plătește contribuția de asigurări sociale de {val:2026:payroll.cnas.employer_rate}, iar din salariul fiecărui angajat se rețin prima de asigurare medicală de {val:2026:payroll.cnam.employee_rate} și impozitul pe venit de {val:2026:payroll.income_tax.rate}, după scutirea personală. Salariile se împart în mod egal între angajați. Ce se reține din salarii intră în total, fiindcă în IT Park impozitul unic ține loc și de acestea.</p>
-          <p data-t="itp.how.p5">Profitul este venitul din vânzări minus salariile brute, contribuția angajatorului și celelalte cheltuieli deductibile. Firma plătește {val:2026:tax.profit.standard_rate} din profit, iar o pierdere nu se impozitează. Cu IVAO, firma plătește în schimb {val:2026:tax.profit.ivao_rate} din venit, oricât ar fi profitul.</p>
+          <p data-t="itp.how.p4">În regimul general, salariile se impozitează ca în calculatorul de salariu: angajatorul plătește contribuția de asigurări sociale de {val:each:payroll.cnas.employer_rate}, iar din salariul fiecărui angajat se rețin prima de asigurare medicală de {val:each:payroll.cnam.employee_rate} și impozitul pe venit de {val:each:payroll.income_tax.rate}, după scutirea personală. Salariile se împart în mod egal între angajați. Ce se reține din salarii intră în total, fiindcă în IT Park impozitul unic ține loc și de acestea.</p>
+          <p data-t="itp.how.p5">Profitul este venitul din vânzări minus salariile brute, contribuția angajatorului și celelalte cheltuieli deductibile. Firma plătește {val:each:tax.profit.standard_rate} din profit, iar o pierdere nu se impozitează. Cu IVAO, firma plătește în schimb {val:each:tax.profit.ivao_rate} din venit, oricât ar fi profitul.</p>
           <p data-t="itp.how.p3">Suma se rotunjește la ban, iar o jumătate de ban se rotunjește în sus: alegerea noastră, actele citite nu dau o regulă de rotunjire.</p>
         </div>
       </section>
@@ -293,7 +297,7 @@
           <h2 data-t="tools.not.h">Ce nu calculează</h2>
           <ul class="calc__not">
             <li data-t="itp.not.1">Nu verifică dacă firma poate fi rezidentă a unui parc IT sau dacă activitățile ei se încadrează.</li>
-            <li data-t="itp.not.2">Doar pentru 2026: registrul nu are încă minimul pentru 2027.</li>
+            <li data-t="itp.not.2">Doar pentru 2026 și 2027.</li>
             <li data-t="itp.not.3">Nu calculează TVA, care se plătește separat în ambele regimuri.</li>
             <li data-t="itp.not.4">În regimul general nu ține cont de facilitățile la impozitul pe venit al firmei, de pierderile din anii trecuți și nici de condițiile IVAO, în afară de plafonul venitului.</li>
             <li data-t="itp.not.5">Nu adaugă la regimul general impozitele locale, impozitul pe bunurile imobiliare și taxa pentru drumuri, de care, după SFS, impozitul unic ține loc.</li>
@@ -308,7 +312,7 @@
           </div>
           <div class="ruleset">
             <div class="ruleset__head">
-              <span class="ruleset__title">md-2026</span>
+              <span class="ruleset__title">{setid}</span>
               <span class="ruleset__state" data-t="sal.values.state">În verificare</span>
             </div>
             <table class="calc__values">
@@ -322,58 +326,58 @@
               <tbody>
                 <tr>
                   <td data-t="itp.v.rate">Cota impozitului unic, din venitul din vânzări</td>
-                  <td class="rate">{val:2026:itpark.single_tax.rate}</td>
-                  <td class="calc__act">{act:2026:itpark.single_tax.rate}</td>
+                  <td class="rate">{val:each:itpark.single_tax.rate}</td>
+                  <td class="calc__act">{act:each:itpark.single_tax.rate}</td>
                 </tr>
                 <tr>
                   <td data-t="itp.v.min">Minimul lunar pentru fiecare angajat</td>
-                  <td class="rate">{val:2026:itpark.single_tax.min_per_employee_monthly}</td>
-                  <td class="calc__act">{act:2026:itpark.single_tax.min_per_employee_monthly}</td>
+                  <td class="rate">{val:each:itpark.single_tax.min_per_employee_monthly}</td>
+                  <td class="calc__act">{act:each:itpark.single_tax.min_per_employee_monthly}</td>
                 </tr>
                 <tr>
                   <td data-t="itp.v.wage">Salariul mediu lunar pe economie prognozat</td>
-                  <td class="rate">{val:2026:payroll.average_wage.forecast_monthly}</td>
-                  <td class="calc__act">{act:2026:payroll.average_wage.forecast_monthly}</td>
+                  <td class="rate">{val:each:payroll.average_wage.forecast_monthly}</td>
+                  <td class="calc__act">{act:each:payroll.average_wage.forecast_monthly}</td>
                 </tr>
                 <tr>
                   <td data-t="sal.v.cnas">Contribuția de asigurări sociale, plătită de angajator</td>
-                  <td class="rate">{val:2026:payroll.cnas.employer_rate}</td>
-                  <td class="calc__act">{act:2026:payroll.cnas.employer_rate}</td>
+                  <td class="rate">{val:each:payroll.cnas.employer_rate}</td>
+                  <td class="calc__act">{act:each:payroll.cnas.employer_rate}</td>
                 </tr>
                 <tr>
                   <td data-t="sal.v.cnam">Prima de asigurare medicală, reținută de la angajat</td>
-                  <td class="rate">{val:2026:payroll.cnam.employee_rate}</td>
-                  <td class="calc__act">{act:2026:payroll.cnam.employee_rate}</td>
+                  <td class="rate">{val:each:payroll.cnam.employee_rate}</td>
+                  <td class="calc__act">{act:each:payroll.cnam.employee_rate}</td>
                 </tr>
                 <tr>
                   <td data-t="sal.v.tax">Impozitul pe venit</td>
-                  <td class="rate">{val:2026:payroll.income_tax.rate}</td>
-                  <td class="calc__act">{act:2026:payroll.income_tax.rate}</td>
+                  <td class="rate">{val:each:payroll.income_tax.rate}</td>
+                  <td class="calc__act">{act:each:payroll.income_tax.rate}</td>
                 </tr>
                 <tr>
                   <td data-t="sal.v.personal">Scutirea personală, pe an</td>
-                  <td class="rate">{val:2026:payroll.income_tax.personal_deduction_annual}</td>
-                  <td class="calc__act">{act:2026:payroll.income_tax.personal_deduction_annual}</td>
+                  <td class="rate">{val:each:payroll.income_tax.personal_deduction_annual}</td>
+                  <td class="calc__act">{act:each:payroll.income_tax.personal_deduction_annual}</td>
                 </tr>
                 <tr>
                   <td data-t="sal.v.cap">Plafonul venitului anual pentru scutirea personală</td>
-                  <td class="rate">{val:2026:payroll.income_tax.personal_deduction_income_cap}</td>
-                  <td class="calc__act">{act:2026:payroll.income_tax.personal_deduction_income_cap}</td>
+                  <td class="rate">{val:each:payroll.income_tax.personal_deduction_income_cap}</td>
+                  <td class="calc__act">{act:each:payroll.income_tax.personal_deduction_income_cap}</td>
                 </tr>
                 <tr>
                   <td data-t="itp.v.profit">Impozitul pe venit al firmei, din profit</td>
-                  <td class="rate">{val:2026:tax.profit.standard_rate}</td>
-                  <td class="calc__act">{act:2026:tax.profit.standard_rate}</td>
+                  <td class="rate">{val:each:tax.profit.standard_rate}</td>
+                  <td class="calc__act">{act:each:tax.profit.standard_rate}</td>
                 </tr>
                 <tr>
                   <td data-t="itp.v.ivao">IVAO, din venitul din activitatea operațională</td>
-                  <td class="rate">{val:2026:tax.profit.ivao_rate}</td>
-                  <td class="calc__act">{act:2026:tax.profit.ivao_rate}</td>
+                  <td class="rate">{val:each:tax.profit.ivao_rate}</td>
+                  <td class="calc__act">{act:each:tax.profit.ivao_rate}</td>
                 </tr>
                 <tr>
                   <td data-t="itp.v.ivaocap">Plafonul venitului anual pentru IVAO</td>
-                  <td class="rate">{val:2026:tax.profit.ivao_revenue_ceiling}</td>
-                  <td class="calc__act">{act:2026:tax.profit.ivao_revenue_ceiling}</td>
+                  <td class="rate">{val:each:tax.profit.ivao_revenue_ceiling}</td>
+                  <td class="calc__act">{act:each:tax.profit.ivao_revenue_ceiling}</td>
                 </tr>
                 <tr>
                   <td data-t="sal.v.round">Rotunjirea</td>
@@ -383,8 +387,8 @@
               </tbody>
             </table>
             <div class="ruleset__foot">
-              <p data-t="tools.values.note2026">Valorile setului md-2026 al registrului public konta-rulebook. Un contabil autorizat le verifică acum și încă nu le-a aprobat.</p>
-              <a href="https://github.com/December-Capital/konta-rulebook/blob/{commit}/data/2026/md-2026.json" rel="noopener" data-t="tools.values.link2026">Deschideți setul md-2026</a>
+              <p data-t="tools.values.note2026">Valorile setului {setid} al registrului public konta-rulebook. Un contabil autorizat le verifică acum și încă nu le-a aprobat.</p>
+              <a href="https://github.com/December-Capital/konta-rulebook/tree/{commit}/data" rel="noopener" data-t="tools.values.link2026">Deschideți seturile registrului</a>
             </div>
           </div>
         </div>
@@ -460,7 +464,7 @@
     <script src="/assets/site.js?v=13"></script>
     <script src="/assets/snow.js?v=1"></script>
     <script src="/assets/roll.js?v=1"></script>
-    <script src="/assets/salary.js?v=3"></script>
-    <script src="/assets/instrumente.js?v=4"></script>
+    <script src="/assets/salary.js?v=4"></script>
+    <script src="/assets/instrumente.js?v=5"></script>
   </body>
 </html>

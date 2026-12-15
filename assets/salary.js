@@ -177,7 +177,18 @@
   var data = document.getElementById('salary-rules');
   if (!form || !data) return;
 
-  var r = rules(JSON.parse(data.textContent));
+  // One set of rules a year (tools/salary_calculator.py); the page's radios choose the year, and
+  // assets/site.js has already checked the reader's own.
+  var byYear = JSON.parse(data.textContent);
+  var known = Object.keys(byYear).sort();
+  var r = {};
+  known.forEach(function (year) {
+    r[year] = rules(byYear[year]);
+  });
+  function chosen() {
+    var pick = form.querySelector('input[name="year"]:checked');
+    return pick && r[pick.value] ? r[pick.value] : r[known[known.length - 1]];
+  }
   var lang = document.documentElement.lang || 'ro';
   var input = form.querySelector('[name="gross"]');
   var personal = form.querySelector('[name="personal"]');
@@ -202,7 +213,7 @@
     results.classList.toggle('calc__results--stale', bad);
     if (bad) return;
 
-    var result = month(gross, personal.checked, Number(dependants.value), r);
+    var result = month(gross, personal.checked, Number(dependants.value), chosen());
     var slip = result.slip;
     out('gross', slip.gross);
     out('medical', slip.medical);

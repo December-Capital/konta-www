@@ -22,6 +22,10 @@ language:
     {prov:<year>:<key>}   a "provisional" mark when the rulebook says the value is
     {commit}              the rulebook commit the page was built from
 
+and, on a page with tools/years.py's year radios (<!-- years:pick -->), the same with "each" for
+the year, {val:each:<key>}, written once per year where the years differ, and {setid}, the year's
+set (md-2026, md-2027).
+
 and a key's value must be the same all year for <year> to stand for it. The working days' tables
 are written in place of <!-- tool:days -->, from the words of the page's hidden data-tool-words
 block, which is translated with the page.
@@ -46,6 +50,7 @@ import sys
 import fiscal_calendar
 import languages
 import salary_calculator as salary
+import years
 
 PAGES = {
     'vat': '/instrumente/tva/',
@@ -64,7 +69,7 @@ DAYS_YEARS = (2026, 2027)
 RULES_MARK = '<!-- tool:rules -->'
 DAYS_MARK = '<!-- tool:days -->'
 WORDS = re.compile(r'<div hidden data-tool-words>(.*?)</div>', re.S)
-PLACEHOLDER = re.compile(r'\{(val|act|prov):(\d{4}):([A-Za-z0-9_.]+)\}|\{commit\}')
+PLACEHOLDER = re.compile(r'\{(val|act|prov):(\d{4}|each):([A-Za-z0-9_.]+)\}|\{commit\}|\{setid\}')
 
 VAT_RATES = ['tax.vat.standard_rate', 'tax.vat.higher_reduced_rate', 'tax.vat.reduced_rate', 'tax.vat.zero_rate']
 VAT_ROUNDING = ['tax.vat.line_rounding', 'tax.vat.line_rounding_decimals']
@@ -217,28 +222,29 @@ def sick_rules(sets, cal):
 
 
 def itpark_rules(sets, rulebook):
-    """One year: the page shows the tax for 2026, the only year the rulebook has the minimum for,
-    beside the same month in the general regime: the salary calculator's payroll rules for its
-    salaries, and the company's income tax on its profit or, under IVAO, on its revenue."""
-    year = year_values(sets, ITPARK + GENERAL, 2026)
-    rate = number(ITPARK[0], year[ITPARK[0]][1])
-    minimum = number(ITPARK[1], year[ITPARK[1]][1])
-    wage = number(ITPARK[2], year[ITPARK[2]][1])
-    # Art. 370 alin. (2): the minimum is 30% of the forecast average wage. The page says so.
-    if salary.cents(minimum) * 10 != salary.cents(wage) * 3:
-        raise Refused('the page says the IT Park minimum is 30%% of the forecast average wage; the rulebook has %s and %s' % (minimum, wage))
-    # The salary calculator's own rules, refused as it refuses them, and for the same year.
-    if salary.YEAR != 2026:
-        raise Refused('the IT Park page compares 2026; the salary calculator computes %d' % salary.YEAR)
-    resolved = salary.year_rules(rulebook)
-    payroll = salary.raw_rules(resolved)
-    salary.check_page_words(resolved, payroll)
-    return {
-        'year': 2026, 'rate': rate, 'minimum': minimum, 'payroll': payroll,
-        'profitRate': number(GENERAL[0], year[GENERAL[0]][1]),
-        'ivaoRate': number(GENERAL[1], year[GENERAL[1]][1]),
-        'ivaoCeiling': number(GENERAL[2], year[GENERAL[2]][1]),
-    }
+    """Each of tools/years.py's years: the IT Park single tax beside the same month in the general
+    regime, the salary calculator's payroll rules for its salaries and the company's income tax on
+    its profit or, under IVAO, on its revenue. The page's radios choose the year."""
+    out = {}
+    for y in years.YEARS:
+        year = year_values(sets, ITPARK + GENERAL, y)
+        rate = number(ITPARK[0], year[ITPARK[0]][1])
+        minimum = number(ITPARK[1], year[ITPARK[1]][1])
+        wage = number(ITPARK[2], year[ITPARK[2]][1])
+        # Art. 370 alin. (2): the minimum is 30% of the forecast average wage. The page says so.
+        if salary.cents(minimum) * 10 != salary.cents(wage) * 3:
+            raise Refused('the page says the IT Park minimum is 30%% of the forecast average wage; the rulebook has %s and %s for %d' % (minimum, wage, y))
+        # The salary calculator's own rules, refused as it refuses them, for the same year.
+        resolved = salary.year_rules(rulebook, y)
+        payroll = salary.raw_rules(resolved, y)
+        salary.check_page_words(resolved, payroll)
+        out[str(y)] = {
+            'year': y, 'rate': rate, 'minimum': minimum, 'payroll': payroll,
+            'profitRate': number(GENERAL[0], year[GENERAL[0]][1]),
+            'ivaoRate': number(GENERAL[1], year[GENERAL[1]][1]),
+            'ivaoCeiling': number(GENERAL[2], year[GENERAL[2]][1]),
+        }
+    return {'years': out}
 
 
 def year_values(sets, keys, year):
@@ -434,7 +440,13 @@ def fill(page, lang, sets, commit, w, where):
     def one(match):
         if match.group(0) == '{commit}':
             return commit
-        kind, year, key = match.group(1), int(match.group(2)), match.group(3)
+        if match.group(0) == '{setid}':
+            return years.either({y: 'md-%d' % y for y in years.YEARS})
+        if match.group(2) == 'each':
+            return years.either({y: one_year(match.group(1), y, match.group(3)) for y in years.YEARS})
+        return one_year(match.group(1), int(match.group(2)), match.group(3))
+
+    def one_year(kind, year, key):
         s, value = year_values(sets, [key], year)[key]
         if kind == 'val':
             return show_value(key, value, lang)
@@ -443,7 +455,7 @@ def fill(page, lang, sets, commit, w, where):
         return '<span class="tool__prov">%s</span>' % esc(w('provisional')) if value.get('provisional') else ''
 
     page = PLACEHOLDER.sub(one, page)
-    left = re.search(r'\{(?:val|act|prov):[^}]*\}|\{commit\}', page)
+    left = re.search(r'\{(?:val|act|prov):[^}]*\}|\{commit\}|\{setid\}', page)
     if left:
         raise Refused('%s: %s left unfilled' % (where, left.group(0)))
     return page
@@ -497,6 +509,11 @@ def build(site):
                 if DAYS_MARK not in page:
                     raise Refused('%s: no %s' % (where, DAYS_MARK))
                 page = page.replace(DAYS_MARK, render_days(tables, lang, w))
+            if years.YEAR_MARK in page:
+                try:
+                    page = years.put_picker(page, where)
+                except years.Refused as refusal:
+                    raise Refused(str(refusal))
             page = fill(page, lang, sets, commit, w, where)
             with io.open(where, 'w', encoding='utf-8', newline='\n') as f:
                 f.write(page)

@@ -4,7 +4,7 @@ The front page's rulebook panel, the salary calculator and the IT Park tool show
 (YEARS). Each carries a group of radios named "year" (YEAR_MARK, written here) and, wherever a
 figure differs between years, one element per year:
 
-    <span data-year="2026">29 700</span><span data-year="2027" hidden>40 020</span>
+    <span data-for-year="2026">29 700</span><span data-for-year="2027" hidden>40 020</span>
 
 assets/site.js shows the year of the reader's own day in Chișinău, so on 1 January the next year
 shows without anything being published; a click on a year shows that one. Without JavaScript the
@@ -16,6 +16,9 @@ konta-rulebook the way the product reads it (tools/salary_calculator.py's lookup
 Called from package.build() after the tools, never on its own.
 """
 
+# Above the imports: tools/salary_calculator.py, imported below, reads it while it loads.
+YEARS = (2026, 2027)
+
 import datetime
 import html
 import io
@@ -25,7 +28,6 @@ import re
 import languages
 import salary_calculator as salary
 
-YEARS = (2026, 2027)
 YEAR_MARK = '<!-- years:pick -->'
 HOME = '/'
 PANEL = re.compile(r'\{(set|since|prov):([A-Za-z0-9_.]+)\}')
@@ -61,7 +63,7 @@ def either(by_year):
     if all(v == values[0] for v in values):
         return values[0]
     shown = package_year()
-    return ''.join('<span data-year="%d"%s>%s</span>' % (y, '' if y == shown else ' hidden', by_year[y]) for y in YEARS)
+    return ''.join('<span data-for-year="%d"%s>%s</span>' % (y, '' if y == shown else ' hidden', by_year[y]) for y in YEARS)
 
 
 def picker():

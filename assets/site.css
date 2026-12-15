@@ -2007,6 +2007,9 @@ body > main {
   border: 1px solid var(--rule);
   border-radius: 999px;
   min-inline-size: 0;
+  width: max-content;
+  align-self: flex-start;
+  justify-self: start;
 }
 
 .years__label {
