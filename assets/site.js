@@ -412,3 +412,36 @@
     if (initial && initial !== SOURCE) select(initial, asked === null);
   }
 })();
+
+// Figures for more than one year (tools/years.py): the radios named "year" choose which year's
+// [data-year] figures show. The reader's own year in Chișinău is chosen first, so on 1 January the
+// next year's figures show without the site being published again; before the first year the site
+// has, the first, after the last, the last. A change is announced to the page's form, whose
+// calculator reads the checked year.
+(function () {
+  var picks = Array.prototype.slice.call(document.querySelectorAll('input[type="radio"][data-year-pick]'));
+  if (!picks.length) return;
+
+  function show(year) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-year]'), function (el) {
+      el.hidden = el.getAttribute('data-year') !== year;
+    });
+  }
+
+  var now;
+  try {
+    now = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Chisinau', year: 'numeric' }).format(new Date());
+  } catch (e) {
+    now = String(new Date().getFullYear());
+  }
+  var years = picks.map(function (p) { return p.value; });
+  var year = years.indexOf(now) !== -1 ? now : (now < years[0] ? years[0] : years[years.length - 1]);
+
+  picks.forEach(function (p) {
+    p.checked = p.value === year;
+    p.addEventListener('change', function () {
+      if (p.checked) show(p.value);
+    });
+  });
+  show(year);
+})();

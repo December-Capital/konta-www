@@ -26,7 +26,7 @@
     <link rel="icon" href="/assets/favicon-dark.png" type="image/png" media="(prefers-color-scheme: dark)" />
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
     <link rel="stylesheet" href="/assets/fonts.css?v=5" />
-    <link rel="stylesheet" href="/assets/site.css?v=24" />
+    <link rel="stylesheet" href="/assets/site.css?v=25" />
     <script>
       // Before first paint, so the theme never flashes the other one. Light, dark or automatic,
       // which is the device's theme and what nobody choosing means; the choice is made here or in
@@ -230,8 +230,13 @@
 
           <div class="ruleset" id="rulebook">
             <div class="ruleset__head">
-              <span class="ruleset__title" data-t="set.title">Registrul fiscal 2026</span>
+              <span class="ruleset__title" data-t="set.title">Registrul fiscal</span>
+              <fieldset class="years">
+                <legend class="years__label" data-t="year.label">Anul</legend>
+                <!-- years:pick -->
+              </fieldset>
               <span class="ruleset__state" data-t="set.state">în verificare</span>
+              <span hidden data-t="set.prov" data-word>provizoriu</span>
             </div>
 
             <table>
@@ -245,38 +250,38 @@
               <tbody>
                 <tr>
                   <td data-t="set.r1">Impozit pe venit, persoane fizice</td>
-                  <td class="rate">12%</td>
-                  <td class="since">01.01.2026</td>
+                  <td class="rate">{set:payroll.income_tax.rate}{prov:payroll.income_tax.rate}</td>
+                  <td class="since">{since:payroll.income_tax.rate}</td>
                 </tr>
                 <tr>
                   <td data-t="set.r2">Impozit pe venit, persoane juridice</td>
-                  <td class="rate">12%</td>
-                  <td class="since">01.01.2026</td>
+                  <td class="rate">{set:tax.profit.standard_rate}{prov:tax.profit.standard_rate}</td>
+                  <td class="since">{since:tax.profit.standard_rate}</td>
                 </tr>
                 <tr>
                   <td data-t="set.r3">CNAS, contribuția angajatorului</td>
-                  <td class="rate">24%</td>
-                  <td class="since">01.01.2026</td>
+                  <td class="rate">{set:payroll.cnas.employer_rate}{prov:payroll.cnas.employer_rate}</td>
+                  <td class="since">{since:payroll.cnas.employer_rate}</td>
                 </tr>
                 <tr>
                   <td data-t="set.r4">CNAM, contribuția angajatului</td>
-                  <td class="rate">9%</td>
-                  <td class="since">01.01.2026</td>
+                  <td class="rate">{set:payroll.cnam.employee_rate}{prov:payroll.cnam.employee_rate}</td>
+                  <td class="since">{since:payroll.cnam.employee_rate}</td>
                 </tr>
                 <tr>
                   <td data-t="set.r5">Scutire personală anuală</td>
-                  <td class="rate">29 700 MDL</td>
-                  <td class="since">01.01.2026</td>
+                  <td class="rate">{set:payroll.income_tax.personal_deduction_annual}{prov:payroll.income_tax.personal_deduction_annual}</td>
+                  <td class="since">{since:payroll.income_tax.personal_deduction_annual}</td>
                 </tr>
                 <tr>
                   <td data-t="set.r6">Plafon de înregistrare TVA</td>
-                  <td class="rate">1 700 000 MDL</td>
-                  <td class="since">01.03.2026</td>
+                  <td class="rate">{set:tax.vat.registration_threshold}{prov:tax.vat.registration_threshold}</td>
+                  <td class="since">{since:tax.vat.registration_threshold}</td>
                 </tr>
                 <tr>
                   <td data-t="set.r7">IT Park, impozit unic</td>
-                  <td class="rate">7%</td>
-                  <td class="since">01.01.2026</td>
+                  <td class="rate">{set:itpark.single_tax.rate}{prov:itpark.single_tax.rate}</td>
+                  <td class="since">{since:itpark.single_tax.rate}</td>
                 </tr>
               </tbody>
             </table>
@@ -523,7 +528,7 @@
     <script type="application/json" data-seed>
       {"lang.next": "Treci la", "theme.light": "Varianta luminoasă", "theme.dark": "Varianta întunecată", "theme.auto": "Varianta automată"}
     </script>
-    <script src="/assets/site.js?v=12"></script>
+    <script src="/assets/site.js?v=13"></script>
     <script src="/assets/snow.js?v=1"></script>
   </body>
 </html>

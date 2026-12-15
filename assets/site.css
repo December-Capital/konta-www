@@ -1993,3 +1993,71 @@ body > main {
 .band--cta .aside {
   margin: 0 0 22px;
 }
+
+/* ---------------------------------------------------------------------------
+   The year a page's figures are for (tools/years.py, assets/site.js).
+   --------------------------------------------------------------------------- */
+
+.years {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 2px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  min-inline-size: 0;
+}
+
+.years__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.years__pick {
+  position: relative;
+  cursor: pointer;
+}
+
+.years__pick input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.years__pick span {
+  display: block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+
+.years__pick input:checked + span {
+  background: var(--gold);
+  color: var(--surface);
+  font-weight: 600;
+}
+
+.years__pick input:focus-visible + span {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.ruleset__head .years {
+  margin-right: auto;
+}
+
+.ruleset__prov {
+  margin-left: 6px;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--ink-3);
+}
