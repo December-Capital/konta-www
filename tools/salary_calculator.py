@@ -13,14 +13,16 @@ in each language, after the copies are written:
     {count:cases} {count:months}                       how many vectors the arithmetic passed
     {commit}                                           the rulebook commit the page was built from
 
-and the rules themselves go into <script type="application/json" id="salary-rules">, where
-assets/salary.js reads them.
+and the rules themselves go into <script type="application/json" id="salary-rules">, one set a
+year, where assets/salary.js reads the year the page's radios choose. The page computes each year
+of tools/years.py's YEARS: a placeholder whose value differs between them is written once per year
+(years.either), and the reader's year shows.
 
 Before anything is written, tools/test-salary.mjs runs assets/salary.js over konta-rulebook's
-vectors/payroll-md-2026.json, the same file Konta's payroll tests run Konta.Domain's arithmetic
-over. If the site and the product disagree by a ban, nothing is packaged.
+vectors/payroll-md-<year>.json for each year, the same files Konta's payroll tests run
+Konta.Domain's arithmetic over. If the site and the product disagree by a ban, nothing is packaged.
 
-The rules are read for every day of 2026 that any rule set starts or ends on, the way the
+The rules are read for every day of the year that any rule set starts or ends on, the way the
 product's rulebook resolves them (publication order, then effective date). A year whose payroll
 figures change inside it is refused: the page computes one month that stands for every month.
 
@@ -39,12 +41,12 @@ import subprocess
 import sys
 
 import languages
+import years as years_mod
 
 PAGE = '/instrumente/salariu/'
-YEAR = 2026
-VECTORS = os.path.join('vectors', 'payroll-md-2026.json')
+YEARS = years_mod.YEARS
 RULES_MARK = '<!-- salary:rules -->'
-PLACEHOLDER = re.compile(r'\{(rate|amount|act|out|count|commit)(?::([A-Za-z0-9_.]+))?\}')
+PLACEHOLDER = re.compile(r'\{(rate|amount|act|out|count|commit|setid|prov)(?::([A-Za-z0-9_.]+))?\}')
 
 # What the product reads (PayrollService.Rules), and what the page calls each one.
 KEYS = {
@@ -65,10 +67,15 @@ class Refused(Exception):
     pass
 
 
+def vectors(year):
+    return os.path.join('vectors', 'payroll-md-%d.json' % year)
+
+
 def rulebook_dir():
     path = os.path.abspath(os.environ.get('KONTA_RULEBOOK') or os.path.join('..', 'konta-rulebook'))
-    if not os.path.exists(os.path.join(path, VECTORS)):
-        raise Refused('no konta-rulebook with %s at %s (set KONTA_RULEBOOK)' % (VECTORS, path))
+    for year in YEARS:
+        if not os.path.exists(os.path.join(path, vectors(year))):
+            raise Refused('no konta-rulebook with %s at %s (set KONTA_RULEBOOK)' % (vectors(year), path))
     return path
 
 
@@ -116,10 +123,10 @@ def lookup(sets, key, on):
     raise Refused('konta-rulebook has no %s for %s' % (key, on.isoformat()))
 
 
-def year_rules(rulebook):
+def year_rules(rulebook, year):
     """The payroll figures for the year, refusing a year in which any of them changes."""
     sets = rule_sets(rulebook)
-    start, end = datetime.date(YEAR, 1, 1), datetime.date(YEAR, 12, 31)
+    start, end = datetime.date(year, 1, 1), datetime.date(year, 12, 31)
     days = {start, end}
     for s in sets:
         for d in (s['from'], s['to'] + datetime.timedelta(days=1) if s['to'] else None):
@@ -133,12 +140,12 @@ def year_rules(rulebook):
             s, value = lookup(sets, key, on)
             seen[json.dumps(value, sort_keys=True)] = (s, value)
         if len(seen) != 1:
-            raise Refused('%s changes inside %d; the calculator computes one month for the whole year' % (key, YEAR))
+            raise Refused('%s changes inside %d; the calculator computes one month for the whole year' % (key, year))
         resolved[name] = next(iter(seen.values()))
     return resolved
 
 
-def raw_rules(resolved):
+def raw_rules(resolved, year):
     def number(name):
         value = resolved[name][1]
         if 'number' not in value:
@@ -155,7 +162,7 @@ def raw_rules(resolved):
     if deductible not in ('yes', 'no'):
         raise Refused('%s is "%s"' % (KEYS['premiumDeductible'], deductible))
     return {
-        'year': YEAR,
+        'year': year,
         'incomeTaxRate': number('incomeTaxRate'),
         'medicalRate': number('medicalRate'),
         'socialRate': number('socialRate'),
@@ -184,20 +191,20 @@ def check_page_words(resolved, raw):
 
 # --- The vectors ---------------------------------------------------------------------------------
 
-def run_vectors(rulebook, raw):
+def run_vectors(rulebook, raw, year):
     result = subprocess.run(
-        ['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'test-salary.mjs'), os.path.join(rulebook, VECTORS)],
+        ['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'test-salary.mjs'), os.path.join(rulebook, vectors(year))],
         input=json.dumps(raw), capture_output=True, text=True)
     if result.returncode != 0:
-        raise Refused('the salary calculator does not agree with the payroll vectors, so it is not published:\n%s' % (result.stderr.strip() or result.stdout.strip()))
+        raise Refused('the salary calculator does not agree with the payroll vectors for %d, so it is not published:\n%s' % (year, result.stderr.strip() or result.stdout.strip()))
     return json.loads(result.stdout)
 
 
-def worked_example(rulebook):
-    vectors = json.load(io.open(os.path.join(rulebook, VECTORS), encoding='utf-8'))
-    case = next((c for c in vectors['cases'] if c['id'] == 'sfs-worked-example'), None)
+def worked_example(rulebook, year):
+    data = json.load(io.open(os.path.join(rulebook, vectors(year)), encoding='utf-8'))
+    case = next((c for c in data['cases'] if c['id'] == 'sfs-worked-example'), None)
     if not case or len(case['months']) != 1 or case['months'][0]['personalMonths'] != 1 or case['months'][0]['dependantMonths'] != 0:
-        raise Refused('%s has no one-month sfs-worked-example with the personal exemption, which the page shows' % VECTORS)
+        raise Refused('%s has no one-month sfs-worked-example with the personal exemption, which the page shows' % vectors(year))
     month = case['months'][0]
     example = {field: cents(amount) for field, amount in month['expect'].items()}
     example['gross'] = cents(month['gross'])
@@ -259,26 +266,25 @@ def fill(text, lang, values, where):
         return value(lang) if callable(value) else value
 
     text = PLACEHOLDER.sub(one, text)
-    left = re.search(r'\{(?:rate|amount|act|out|count|commit)[^}]*\}', text)
+    left = re.search(r'\{(?:rate|amount|act|out|count|commit|setid|prov)[^}]*\}', text)
     if left:
         raise Refused('%s: %s left unfilled' % (where, left.group(0)))
     return text
 
 
-def build(site):
-    rulebook = rulebook_dir()
-    commit, dirty = rulebook_state(rulebook)
-    resolved = year_rules(rulebook)
-    raw = raw_rules(resolved)
+def year_values(rulebook, year):
+    """Everything the page writes for one year, checked: its rules, the vectors and the example."""
+    resolved = year_rules(rulebook, year)
+    raw = raw_rules(resolved, year)
     check_page_words(resolved, raw)
-    passed = run_vectors(rulebook, raw)
-    example = worked_example(rulebook)
+    passed = run_vectors(rulebook, raw, year)
+    example = worked_example(rulebook, year)
 
     personal, cap = cents(raw['personalAnnual']), cents(raw['personalIncomeCap'])
     dependant = cents(raw['dependantAnnual'])
     for name, amount in (('personal', personal), ('dependant', dependant), ('cap', cap)):
         if amount % 12:
-            raise Refused('%s a year is not a whole number of bani a month' % name)
+            raise Refused('%s a year is not a whole number of bani a month in %d' % (name, year))
 
     values = {
         'rate:cnam': percent(raw['medicalRate']),
@@ -292,15 +298,42 @@ def build(site):
         'amount:capMonth': lambda lang: lei(cap // 12, lang, False),
         'count:cases': str(passed['cases']),
         'count:months': str(passed['months']),
-        'commit': commit,
     }
+    # A provisional value is marked where its rate is listed, in the page's own word for it.
+    for name, short in (('medicalRate', 'cnam'), ('incomeTaxRate', 'tax'), ('socialRate', 'cnas')):
+        values['prov:' + short] = 'prov' if resolved[name][1].get('provisional') else ''
+    ids = set()
     for name, key in KEYS.items():
         s, value = resolved[name]
         values['act:' + key] = citation(s, value)
+        ids.add(s['id'])
+    # The set the year's payroll comes from, named above the table: md-2026, md-2027.
+    values['setid'] = ' + '.join(sorted(ids))
     for field, amount in example.items():
         values['out:' + field] = (lambda a: lambda lang: lei(a, lang, True))(amount)
+    return raw, passed, values
 
-    data = '\n      ' + json.dumps(raw, ensure_ascii=False) + '\n    '
+
+def build(site):
+    rulebook = rulebook_dir()
+    commit, dirty = rulebook_state(rulebook)
+    per_year = {year: year_values(rulebook, year) for year in YEARS}
+
+    keys = set(per_year[YEARS[0]][2])
+    for year in YEARS:
+        if set(per_year[year][2]) != keys:
+            raise Refused('the years fill different placeholders')
+    values = {'commit': commit}
+    for key in keys - {'prov:cnam', 'prov:tax', 'prov:cnas'}:
+        def one(lang, key=key):
+            by_year = {}
+            for year in YEARS:
+                value = per_year[year][2][key]
+                by_year[year] = value(lang) if callable(value) else value
+            return years_mod.either(by_year)
+        values[key] = one
+
+    data = '\n      ' + json.dumps({str(y): per_year[y][0] for y in YEARS}, ensure_ascii=False) + '\n    '
     pages = 0
     for lang in languages.LANGS:
         path = languages.source_file(os.path.join(site, lang) if lang != languages.SOURCE else site, PAGE)
@@ -310,21 +343,33 @@ def build(site):
         text = text.replace('\n      ' + RULES_MARK + '\n    ', data)
         if RULES_MARK in text:
             raise Refused('%s: %s is not on a line of its own' % (path, RULES_MARK))
-        text = fill(text, lang, values, path)
+        try:
+            text = years_mod.put_picker(text, path)
+        except years_mod.Refused as refusal:
+            raise Refused(str(refusal))
+        word = years_mod.PROV_WORD.search(text)
+        if not word:
+            raise Refused('%s: no hidden set.prov word' % path)
+        mark = ' <span class="ruleset__prov">%s</span>' % html.escape(word.group(1))
+        page_values = dict(values)
+        for short in ('cnam', 'tax', 'cnas'):
+            page_values['prov:' + short] = years_mod.either(
+                {y: mark if per_year[y][2]['prov:' + short] else '' for y in YEARS})
+        text = fill(text, lang, page_values, path)
         with io.open(path, 'w', encoding='utf-8', newline='\n') as f:
             f.write(text)
         pages += 1
 
-    return {'commit': commit[:7], 'dirty': dirty, 'cases': passed['cases'], 'months': passed['months'], 'pages': pages}
+    cases = sum(per_year[y][1]['cases'] for y in YEARS)
+    months = sum(per_year[y][1]['months'] for y in YEARS)
+    return {'commit': commit[:7], 'dirty': dirty, 'cases': cases, 'months': months, 'pages': pages}
 
 
 def main():
     rulebook = rulebook_dir()
-    resolved = year_rules(rulebook)
-    raw = raw_rules(resolved)
-    check_page_words(resolved, raw)
-    passed = run_vectors(rulebook, raw)
-    print('assets/salary.js agrees with %s: %d cases, %d months, to the ban' % (VECTORS, passed['cases'], passed['months']))
+    for year in YEARS:
+        _raw, passed, _values = year_values(rulebook, year)
+        print('assets/salary.js agrees with %s: %d cases, %d months, to the ban' % (vectors(year), passed['cases'], passed['months']))
 
 
 if __name__ == '__main__':

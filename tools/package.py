@@ -29,6 +29,7 @@ import zipfile
 
 import fiscal_calendar
 import instrumente
+import years
 import languages
 import salary_calculator
 
@@ -114,6 +115,12 @@ def build(out, make_zip=False):
     except instrumente.Refused as refusal:
         sys.exit('Not packaged: %s' % refusal)
 
+    # The front page's rulebook panel, year by year, and the year radios.
+    try:
+        panel = years.build(out)
+    except years.Refused as refusal:
+        sys.exit('Not packaged: %s' % refusal)
+
     total = 0
     for root, dirs, names in os.walk(out):
         dirs[:] = [d for d in dirs if d != '.git']
@@ -133,6 +140,8 @@ def build(out, make_zip=False):
         salary['commit'], ' (uncommitted data)' if salary['dirty'] else '', salary['cases'], salary['months']))
     print('  tools from konta-rulebook %s%s: %d pages, %d checks passed' % (
         tools['commit'], ' (uncommitted data)' if tools['dirty'] else '', tools['pages'], tools['checks']))
+    print('  front page panel from konta-rulebook %s%s: years %s, %d shown without JavaScript' % (
+        panel['commit'], ' (uncommitted data)' if panel['dirty'] else '', ', '.join(map(str, panel['years'])), panel['shown']))
     # Plain ASCII: the Windows console encoding mangles anything else.
     print('\n  .htaccess is a dotfile. The file manager hides it - check it arrived.')
 

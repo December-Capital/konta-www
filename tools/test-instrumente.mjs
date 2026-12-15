@@ -93,42 +93,49 @@ for (const p of rules.vat.periods) {
 
 // --- IT Park ---------------------------------------------------------------------------------
 
-{
-  const rate = t.fraction(rules.itpark.rate);
-  const minimum = bani(rules.itpark.minimum);
-  const low = t.itPark(bani('70000'), 2, rate, minimum, halfUp);
-  same('IT Park, 70 000 lei and 2 employees', `${lei(low.share)} ${lei(low.floor)} ${lei(low.tax)} ${low.byFloor}`, '4900.00 10440.00 10440.00 true');
-  const high = t.itPark(bani('200000'), 2, rate, minimum, halfUp);
-  same('IT Park, 200 000 lei and 2 employees', `${lei(high.tax)} ${high.byFloor}`, '14000.00 false');
+// Each year the page offers, worked by hand: 2026 at CNAS 24%, CNAM 9%, income tax 12% after the
+// premium and the personal exemption of 2 475 a month, profit tax 12%, IVAO 4% up to 1 500 000 a
+// year and a minimum of 5 220 an employee; 2027 at the same rates with an exemption of 3 335 a
+// month, IVAO up to 1 700 000 and a minimum of 5 640.
+const ITPARK = {
+  2026: { floor: '10440.00', taxEach: '795.00', profit: '5424.00', ceilingMonth: '125000' },
+  2027: { floor: '11280.00', taxEach: '691.80', profit: '5424.00', ceilingMonth: '141666.66' },
+};
+if (Object.keys(rules.itpark.years).sort().join() !== Object.keys(ITPARK).sort().join()) {
+  wrong.push(`the IT Park page offers ${Object.keys(rules.itpark.years)}, the tests know ${Object.keys(ITPARK)}`);
 }
+for (const [year, y] of Object.entries(rules.itpark.years)) {
+  const hand = ITPARK[year];
+  if (!hand) continue;
+  const rate = t.fraction(y.rate);
+  const minimum = bani(y.minimum);
+  const low = t.itPark(bani('70000'), 2, rate, minimum, halfUp);
+  same(`${year}: IT Park, 70 000 lei and 2 employees`, `${lei(low.share)} ${lei(low.floor)} ${lei(low.tax)} ${low.byFloor}`, `4900.00 ${hand.floor} ${hand.floor} true`);
+  const high = t.itPark(bani('200000'), 2, rate, minimum, halfUp);
+  same(`${year}: IT Park, 200 000 lei and 2 employees`, `${lei(high.tax)} ${high.byFloor}`, '14000.00 false');
 
-// The same month in the general regime, worked by hand from the 2026 rates: CNAS 24%, CNAM 9%,
-// income tax 12% after the premium and the personal exemption of 2 475 a month, profit tax 12%,
-// IVAO 4% up to 1 500 000 a year.
-{
-  const general = {
-    profitRate: rules.itpark.profitRate,
-    ivaoRate: rules.itpark.ivaoRate,
-    ivaoCeiling: rules.itpark.ivaoCeiling,
-    payroll: salary.rules(rules.itpark.payroll),
-  };
+  const general = { profitRate: y.profitRate, ivaoRate: y.ivaoRate, ivaoCeiling: y.ivaoCeiling, payroll: salary.rules(y.payroll) };
   const run = (revenue, employees, salaries, costs, personal, regime) =>
     t.generalRegime({ revenue: bani(revenue), employees, salaries: bani(salaries), costs: bani(costs), personal, regime }, general, salary, halfUp);
   const lines = (g) => [g.social, g.medical, g.incomeTax, g.company, g.total].map(lei).join(' ');
+  const plus = (...xs) => lei(xs.reduce((a, x) => a + bani(x), 0n));
+  const tax2 = plus(hand.taxEach, hand.taxEach);
 
-  // 2 × 10 000: CNAS 2 400, CNAM 900 and tax 12% of (10 000 − 900 − 2 475) = 795 each; the
-  // profit is 70 000 − 20 000 − 4 800.
-  same('general regime, 70 000 lei, 2 employees, 20 000 of salaries', lines(run('70000', 2, '20000', '0', true, 'profit')), '4800.00 1800.00 1590.00 5424.00 13614.00');
-  same('general regime under IVAO, 4% of 70 000', lines(run('70000', 2, '20000', '0', true, 'ivao')), '4800.00 1800.00 1590.00 2800.00 10990.00');
-  same('the other costs come off the profit', lines(run('70000', 2, '20000', '15200', true, 'profit')), '4800.00 1800.00 1590.00 3600.00 11790.00');
+  // 2 × 10 000: CNAS 2 400, CNAM 900 and tax 12% of (10 000 − 900 − the month's exemption) each;
+  // the profit is 70 000 − 20 000 − 4 800.
+  same(`${year}: general regime, 70 000 lei, 2 employees, 20 000 of salaries`, lines(run('70000', 2, '20000', '0', true, 'profit')), `4800.00 1800.00 ${tax2} ${hand.profit} ${plus('4800', '1800', tax2, hand.profit)}`);
+  same(`${year}: general regime under IVAO, 4% of 70 000`, lines(run('70000', 2, '20000', '0', true, 'ivao')), `4800.00 1800.00 ${tax2} 2800.00 ${plus('4800', '1800', tax2, '2800')}`);
+  same(`${year}: the other costs come off the profit`, lines(run('70000', 2, '20000', '15200', true, 'profit')), `4800.00 1800.00 ${tax2} 3600.00 ${plus('4800', '1800', tax2, '3600')}`);
   // Without the exemption: 12% of 9 100.
-  same('general regime, no personal exemption', lines(run('50000', 1, '10000', '0', false, 'profit')), '2400.00 900.00 1092.00 4512.00 8904.00');
+  same(`${year}: general regime, no personal exemption`, lines(run('50000', 1, '10000', '0', false, 'profit')), '2400.00 900.00 1092.00 4512.00 8904.00');
   const loss = run('20000', 1, '30000', '0', true, 'profit');
-  same('a loss pays no profit tax', `${lei(loss.company)} ${lei(loss.profit)}`, '0.00 -17200.00');
+  same(`${year}: a loss pays no profit tax`, `${lei(loss.company)} ${lei(loss.profit)}`, '0.00 -17200.00');
   // 10 000.01 between 3: 3 333.33 once and 3 333.34 twice, every ban kept.
   const split = run('100000', 3, '10000.01', '0', true, 'profit');
-  same('salaries split to the ban', lei(split.profit), lei(bani('100000') - bani('10000.01') - split.social));
-  same('the IVAO ceiling, a year of 125 000 and of 125 000.01', `${run('125000', 0, '0', '0', true, 'ivao').overIvao} ${run('125000.01', 0, '0', '0', true, 'ivao').overIvao}`, 'false true');
+  same(`${year}: salaries split to the ban`, lei(split.profit), lei(bani('100000') - bani('10000.01') - split.social));
+  // The ceiling a year: a month at a twelfth of it is in, a ban more is over.
+  const over = lei(bani(hand.ceilingMonth) + 1n);
+  same(`${year}: the IVAO ceiling, a month of ${hand.ceilingMonth} and of ${over}`, `${run(hand.ceilingMonth, 0, '0', '0', true, 'ivao').overIvao} ${run(over, 0, '0', '0', true, 'ivao').overIvao}`, 'false true');
 }
 
 // --- Working days ----------------------------------------------------------------------------
