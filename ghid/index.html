@@ -25,7 +25,7 @@
     <link rel="icon" href="/assets/favicon-dark.png" type="image/png" media="(prefers-color-scheme: dark)" />
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
     <link rel="stylesheet" href="/assets/fonts.css?v=5" />
-    <link rel="stylesheet" href="/assets/site.css?v=26" />
+    <link rel="stylesheet" href="/assets/site.css?v=27" />
     <script>
       // Before first paint, so the theme never flashes the other one. Light, dark or automatic,
       // which is the device's theme and what nobody choosing means; the choice is made here or in
@@ -155,7 +155,7 @@
         <div class="shell">
           <h1 data-t="guide.title">Ghidul Konta pentru contabili</h1>
           <p class="hero__lead" data-t="guide.lead">Cum se lucrează în Konta, pas cu pas, așa cum este aplicația azi. Konta este încă în dezvoltare, iar tot ce descriem aici puteți încerca în Konta Demo, la demo.konta.md. Ghidul se completează cu fiecare funcție nouă.</p>
-          <p class="updated updated--edit" data-t="guide.updated">ultima editare: 24 decembrie 2026</p>
+          <p class="updated updated--edit" data-t="guide.updated">ultima editare: 1 ianuarie 2027</p>
           <nav class="toc" aria-label="Cuprins" data-t-aria-label="guide.toc">
             <ol>
               <li><a href="#utilizator-api" data-t="guide.ef.h">Cum creați utilizatorul API e-Factura</a></li>
@@ -172,7 +172,7 @@
         <div class="shell">
           <h2 data-t="guide.ef.h">Cum creați utilizatorul API e-Factura</h2>
           <p class="state state--done" data-t="state.applied">Aplicat în Konta</p>
-          <p data-t="guide.ef.p1">Un program de contabilitate lucrează cu SIA „e-Factura” printr-un utilizator API pe care îl creează compania, nu cu parola dumneavoastră de la SFS. Directorul îl introduce în Konta, pe pagina Compania, după ce își confirmă din nou identitatea. Konta îl păstrează criptat și citește cu el facturile emise și primite ale companiei, iar fiecare folosire apare în jurnalul companiei. Facturile nu se transmit încă prin Konta: emiterea este în lucru.</p>
+          <p data-t="guide.ef.p1">Un program de contabilitate lucrează cu SIA „e-Factura” printr-un utilizator API pe care îl creează compania, nu cu parola dumneavoastră de la SFS. Directorul îl introduce în Konta, pe pagina Compania, după ce își confirmă din nou identitatea. Konta îl păstrează criptat și citește cu el facturile emise și primite ale companiei, iar fiecare folosire apare în jurnalul companiei. O factură de vânzare înregistrată se trimite din Konta ca draft, iar directorul o semnează în SIA „e-Factura”; deocamdată este încercată doar cu serviciul de test al SFS.</p>
           <ol class="howto">
             <li data-t="guide.ef.s1">Utilizatorul API îl poate crea doar cine are în SIA „e-Factura” rolul de manager al companiei, de obicei directorul.</li>
             <li data-t="guide.ef.s2">Intrați în SIA „e-Factura” prin MPass, cu semnătura electronică.</li>
@@ -224,7 +224,7 @@
             <li data-t="guide.first.s11">Mijloace fixe, Stocuri, Capital social, Credite și împrumuturi (în Încasări și plăți) și Cheltuieli anticipate (în Facturi primite): fiecare cu documentele lui; un document înregistrat se anulează prin stornare.</li>
           </ol>
           <div class="aside">
-            <p data-t="guide.first.n1">Încă nu există în Konta: fișierul electronic al declarației TVA12, declarațiile IPC21 și VEN12, situațiile financiare și emiterea facturilor prin e-Factura.</p>
+            <p data-t="guide.first.n1">Încă nu există în Konta: fișierul electronic al declarației TVA12, declarațiile IPC21 și VEN12 și situațiile financiare.</p>
           </div>
         </div>
       </section>
@@ -326,6 +326,5 @@
       {"lang.next": "Treci la", "theme.light": "Varianta luminoasă", "theme.dark": "Varianta întunecată", "theme.auto": "Varianta automată"}
     </script>
     <script src="/assets/site.js?v=13"></script>
-    <script src="/assets/snow.js?v=1"></script>
   </body>
 </html>

@@ -26,7 +26,7 @@
     <link rel="icon" href="/assets/favicon-dark.png" type="image/png" media="(prefers-color-scheme: dark)" />
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
     <link rel="stylesheet" href="/assets/fonts.css?v=5" />
-    <link rel="stylesheet" href="/assets/site.css?v=26" />
+    <link rel="stylesheet" href="/assets/site.css?v=27" />
     <script>
       // Before first paint, so the theme never flashes the other one. Light, dark or automatic,
       // which is the device's theme and what nobody choosing means; the choice is made here or in
@@ -156,7 +156,7 @@
         <div class="shell">
           <h1 data-t="sec.title">Securitate</h1>
           <p class="hero__lead" data-t="sec.p1">Doar fapte. Fiecare rând spune dacă este făcut azi sau dacă îl facem înainte de primul client pilot. Până când nu sunt făcute toate cele din a doua listă, în Konta nu intră date reale ale clienților.</p>
-          <p class="updated" data-t="sec.updated">Ultima actualizare: 1 noiembrie 2026</p>
+          <p class="updated" data-t="sec.updated">Ultima actualizare: 1 ianuarie 2027</p>
         </div>
       </section>
 
@@ -231,10 +231,30 @@
               <p class="state state--done" data-t="state.done">Făcut</p>
               <p data-t="sec.p5i.p">Un mesaj când cineva intră în contul dumneavoastră de pe un dispozitiv sau de la o adresă nouă.</p>
             </li>
+            <li>
+              <h3 data-t="sec.d11.h">Fișierele încărcate, verificate de antivirus</h3>
+              <p class="state state--done" data-t="state.done">Făcut</p>
+              <p data-t="sec.d11.p">Orice fișier încărcat în aplicație, de exemplu un extras bancar sau o balanță, este scanat înainte să fie citit. Unul infectat este refuzat și notat în jurnalul companiei, iar dacă scanerul nu răspunde, fișierul nu intră.</p>
+            </li>
           </ul>
         </div>
       </section>
 
+      <section class="band" id="in-lucru">
+        <div class="shell">
+          <div class="band__head">
+            <h2 data-t="sec.wip.h">În lucru</h2>
+            <p data-t="sec.wip.p">Construit acum, încă nelansat.</p>
+          </div>
+          <ul class="claims">
+            <li>
+              <h3 data-t="sec.w1.h">Aplicații mobile</h3>
+              <p class="state state--partial" data-t="state.wip">În lucru</p>
+              <p data-t="sec.w1.p">Aplicațiile Konta pentru iPhone și Android sunt în test și încă nu sunt în magazine. Intră în cont prin pagina de autentificare a app.konta.md, deschisă în browserul telefonului, așa că parola și al doilea factor nu trec prin aplicație. Telefonul primește o cheie de sesiune proprie, păstrată în depozitul securizat al sistemului și schimbată la fiecare folosire; sesiunea se încheie după 7 zile nefolosite și după cel mult 30 de zile, iar la conectarea unui telefon primiți un e-mail. Aplicațiile văd doar ce vede contul în app.konta.md, după aceleași reguli ale bazei de date.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
       <section class="band" id="inainte-de-pilot">
         <div class="shell">
           <div class="band__head">
@@ -312,12 +332,12 @@
             <li>
               <h3 data-t="sec.n3.h">Semnătura rămâne la dumneavoastră</h3>
               <p class="state state--done" data-t="state.done">Făcut</p>
-              <p data-t="sec.n3.p">Konta nu păstrează semnături electronice, tokenuri USB, semnătura mobilă sau codurile PIN care le deblochează. Când Konta va transmite facturi în e-Factura, le va trimite nesemnate, iar directorul le va semna în SIA „e-Factura” cu semnătura proprie.</p>
+              <p data-t="sec.n3.p">Konta nu păstrează semnături electronice, tokenuri USB, semnătura mobilă sau codurile PIN care le deblochează. Konta trimite facturile în SIA „e-Factura” nesemnate, ca draft, iar directorul le semnează acolo cu semnătura proprie.</p>
             </li>
             <li>
               <h3 data-t="sec.n4.h">Utilizatorul API e-Factura, criptat pentru fiecare companie</h3>
               <p class="state state--done" data-t="state.done">Făcut</p>
-              <p data-t="sec.n4.p">Singurul acces al unei companii pe care îl păstrează Konta este utilizatorul API creat de director în SIA „e-Factura”. Funcționează doar acolo și nu poate semna facturi. Azi Konta citește cu el datele partenerilor după IDNO, facturile emise și primite ale companiei și PDF-ul unei facturi; o factură emisă o anulează acolo doar la cererea cuiva care poate înregistra în contabilitate, cu un motiv și după ce își confirmă din nou identitatea. Nu trimite facturi. Îl introduce doar directorul, după ce își confirmă din nou identitatea; parola se păstrează criptată, legată de companie, și nu mai este arătată nimănui.</p>
+              <p data-t="sec.n4.p">Singurul acces al unei companii pe care îl păstrează Konta este utilizatorul API creat de director în SIA „e-Factura”. Funcționează doar acolo și nu poate semna facturi. Azi Konta citește cu el datele partenerilor după IDNO, facturile emise și primite ale companiei și PDF-ul unei facturi; trimite acolo, ca draft nesemnat, o factură de vânzare înregistrată și anulează o factură emisă doar la cererea cuiva care poate înregistra în contabilitate, anularea cu un motiv și după ce persoana își confirmă din nou identitatea. Îl introduce doar directorul, după ce își confirmă din nou identitatea; parola se păstrează criptată, legată de companie, și nu mai este arătată nimănui.</p>
             </li>
             <li>
               <h3 data-t="sec.n5.h">Îl puteți anula fără noi</h3>
@@ -341,7 +361,7 @@
           <div class="prose">
             <p data-t="sec.who.p1">Azi, furnizorul nostru de găzduire. La el sunt serverul versiunii de previzualizare a aplicației, site-ul konta.md și căsuțele de e-mail prin care trimitem mesajele. În aplicație nu sunt încă date reale ale clienților.</p>
             <p data-t="sec.who.p2">Pentru producție: un server în Uniunea Europeană și copii de siguranță criptate în Moldova. Furnizorii nu sunt încă aleși; când îi alegem, actualizăm această pagină.</p>
-            <p data-t="sec.who.p3">Nimeni altcineva. Ce date primim prin formularul de contact al site-ului și cât le păstrăm scrie pe pagina Confidențialitate.</p>
+            <p data-t="sec.who.p3">Nimeni altcineva, cu o excepție pe care o alegeți dumneavoastră: la intrarea cu Google, Google află că intrați în Konta. Ce primim de la Google și prin formularul de contact al site-ului, și cât păstrăm, scrie pe pagina Confidențialitate.</p>
             <p><a href="/privacy/" data-t="foot.privacy">Confidențialitate</a></p>
           </div>
         </div>
@@ -409,6 +429,5 @@
       {"lang.next": "Treci la", "theme.light": "Varianta luminoasă", "theme.dark": "Varianta întunecată", "theme.auto": "Varianta automată"}
     </script>
     <script src="/assets/site.js?v=13"></script>
-    <script src="/assets/snow.js?v=1"></script>
   </body>
 </html>

@@ -26,7 +26,7 @@
     <link rel="icon" href="/assets/favicon-dark.png" type="image/png" media="(prefers-color-scheme: dark)" />
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
     <link rel="stylesheet" href="/assets/fonts.css?v=5" />
-    <link rel="stylesheet" href="/assets/site.css?v=26" />
+    <link rel="stylesheet" href="/assets/site.css?v=27" />
     <script>
       // Before first paint, so the theme never flashes the other one. Light, dark or automatic,
       // which is the device's theme and what nobody choosing means; the choice is made here or in
@@ -259,6 +259,11 @@
                   <td class="since">{since:tax.profit.standard_rate}</td>
                 </tr>
                 <tr>
+                  <td data-t="set.r8">Impozit pe dividendele retrase din profitul anului</td>
+                  <td class="rate">{set:tax.dividend.rate}{prov:tax.dividend.rate}</td>
+                  <td class="since">{since:tax.dividend.rate}</td>
+                </tr>
+                <tr>
                   <td data-t="set.r3">CNAS, contribuția angajatorului</td>
                   <td class="rate">{set:payroll.cnas.employer_rate}{prov:payroll.cnas.employer_rate}</td>
                   <td class="since">{since:payroll.cnas.employer_rate}</td>
@@ -287,8 +292,7 @@
             </table>
 
             <div class="ruleset__foot">
-              <p data-t="set.note">Konta își ia cotele din acest registru. Un contabil autorizat îl verifică acum și încă nu l-a aprobat. Până atunci îl puteți citi și verifica singur, rând cu rând.</p>
-              <a href="https://github.com/December-Capital/konta-rulebook" rel="noopener" data-t="set.link">Deschideți registrul public</a>
+              <p><span data-t="set.note">Konta își ia cotele din registrul propriu public care este o bază de date cu toate cotele contabile din Moldova. Dacă observați vreo eroare - vă rugăm să ne scrieți la</span> <a href="mailto:legal@konta.md">legal@konta.md</a>.</p>
             </div>
           </div>
         </div>
@@ -465,7 +469,7 @@
               <h3 data-t="today.wip.h">În lucru</h3>
               <ul class="today__list today__list--wip">
                 <li data-t="today.w2">Declarația TVA12: exportul în Excel și fișierul electronic pentru SFS; importurile și taxarea inversă din documente proprii, nu de mână</li>
-                <li data-t="today.w3">Emiterea facturilor prin e-Factura: un draft trimis prin clientul e-Factura al Konta a fost semnat de director în portalul de test al SFS și citit înapoi; emiterea din Konta urmează</li>
+                <li data-t="today.w3">Emiterea facturilor prin e-Factura: o factură înregistrată se trimite din Konta ca draft în SIA „e-Factura”, unde o semnează directorul; este încercată cu serviciul de test al SFS, iar din aplicație nu a fost emisă încă nicio factură reală</li>
                 <li data-t="today.w4">Situațiile financiare: închiderea anului există, formularele și legătura conturilor cu rândurile lor încă nu</li>
                 <li data-t="today.w5">Declarațiile IPC21 și VEN12, regimurile IVAO și IT Park, registrul-jurnal de venituri și cheltuieli și impozitul pe venit al ÎI, creditele pe termen lung și în valută</li>
                 <li data-t="today.w6">Borderoul-șah, rulajele contului, termenele de plată ale facturilor și lista scadențelor</li>
@@ -529,6 +533,5 @@
       {"lang.next": "Treci la", "theme.light": "Varianta luminoasă", "theme.dark": "Varianta întunecată", "theme.auto": "Varianta automată"}
     </script>
     <script src="/assets/site.js?v=13"></script>
-    <script src="/assets/snow.js?v=1"></script>
   </body>
 </html>
