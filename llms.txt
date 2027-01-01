@@ -67,7 +67,7 @@ In the demo you can start from Exemplu SRL, an invented company with a year of d
 - The TVA12 return: Excel and the electronic file for SFS; imports and reverse charge from documents of their own rather than by hand
 - The chessboard turnover sheet (borderou-sah), an account's turnover, invoice payment terms and the ageing list
 - Konta's iPhone and Android apps, for app.konta.md accounts: sign-in, the menu and 22 of the web app's 32 pages, built natively (documents, receipts and payments, the cash desk, the journal, the reports), work in test builds for Android and iPhone; they are not in the stores yet
-- Issuing invoices through e-Factura: a draft sent through Konta's e-Factura client was signed by the director on SFS's test portal and read back; issuing from Konta comes next
+- Issuing invoices through e-Factura: a posted invoice is sent from Konta as a draft to SIA e-Factura, where the director signs it; tried against SFS's test service, and no real invoice has been issued from the app yet
 - Financial statements: the year-end closing exists, the forms and the mapping of accounts to their lines do not yet
 
 ## Not there yet
