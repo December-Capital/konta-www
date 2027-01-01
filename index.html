@@ -255,7 +255,7 @@
                 </tr>
                 <tr>
                   <td data-t="set.r2">Impozit pe venit, persoane juridice</td>
-                  <td class="rate">{set:tax.profit.standard_rate}{prov:tax.profit.standard_rate}</td>
+                  <td class="rate">{set:tax.profit.standard_rate}{prov:tax.profit.standard_rate} · IVAO {set:tax.profit.ivao_rate}{prov:tax.profit.ivao_rate}</td>
                   <td class="since">{since:tax.profit.standard_rate}</td>
                 </tr>
                 <tr>
@@ -439,6 +439,7 @@
                 <li data-t="today.b15">Actele de îndeplinire a lucrărilor, cu factura lor sau separat, achitate ca o factură, și mai multe acte parțiale pentru o factură</li>
                 <li data-t="today.b16">Facturile proforme, în afara contabilității, transformate la cerere într-un draft de factură de vânzare care le menționează</li>
                 <li data-t="today.b5">Registrele TVA de vânzări și de achiziții</li>
+                <li data-t="today.b32">Taxarea inversă pe rândurile facturilor: energia electrică și gazele între comercianți, iar din 2027 cerealele și semințele oleaginoase între plătitorii de TVA. Vânzătorul nu calculează TVA și factura tipărită poartă mențiunea „Taxare inversă”; la cumpărător, Konta calculează TVA și o înregistrează și ca TVA colectată, și ca TVA deductibilă</li>
                 <li data-t="today.b6">Încasările și plățile prin bancă, inclusiv avansurile, care sting facturile și actele partenerului, și fișa partenerului</li>
                 <li data-t="today.b29">Soldurile și rulajele pe parteneri, tipărite și în Excel, și actul de verificare a decontărilor reciproce cu un partener, gata de semnat de ambele părți</li>
                 <li data-t="today.b17">Casa: ordinele de încasare și de plată și registrul de casă, fără ca soldul să scadă sub zero</li>
@@ -451,7 +452,7 @@
                 <li data-t="today.b23">Stocurile pe depozite (conturile 211 și 217), la costul mediu ponderat, FIFO sau LIFO, metoda aleasă pentru fiecare articol: intrări din facturile primite, vânzări, consumuri, transferuri și inventarierea, fără să iasă ce nu există; stocul la o dată și balanța stocurilor, tipărite și în Excel</li>
                 <li data-t="today.b7">Salariile, prin metoda cumulativă din HG 697/2014: pontajul, concediile, zilele de boală plătite de angajator, fluturașul, o majorare din mijlocul lunii pe zile lucrătoare și compensația pentru concediul nefolosit la eliberare</li>
                 <li data-t="today.b8">Închiderea lunii pas cu pas (amortizarea, salariile, decontul TVA, dobânzile, cheltuielile anticipate), cu registrele comparate cu conturile lor; redeschiderea cere un motiv și rămâne în jurnalul de audit</li>
-                <li data-t="today.b28">Declarația TVA12 a lunii, completată din facturi și avansuri, cu rândurile pe care Konta nu le ține (importurile, taxarea inversă, corectările) completate de mână, afișată și tipărită pe formularul SFS, ca draft de verificat</li>
+                <li data-t="today.b28">Declarația TVA12 a lunii, completată din facturi și avansuri, inclusiv procurările de energie cu taxare inversă, cu rândurile pe care Konta nu le ține (importurile, corectările) completate de mână, afișată și tipărită pe formularul SFS, ca draft de verificat</li>
                 <li data-t="today.b24">Închiderea anului: veniturile și cheltuielile în 351, rezultatul în 333</li>
                 <li data-t="today.b9">Soldurile inițiale din balanța de verificare din 1C, și pe parteneri (.xlsx, .csv sau lipite din Excel)</li>
                 <li data-t="today.b10">Firmele de contabilitate lucrează în companiile clienților prin mandat, cu un rol pentru fiecare persoană, și văd toți clienții pe un ecran: termenele, extrasele nerezolvate, datele care lipsesc</li>
@@ -468,8 +469,8 @@
             <div class="today__wip">
               <h3 data-t="today.wip.h">În lucru</h3>
               <ul class="today__list today__list--wip">
-                <li data-t="today.w2">Declarația TVA12: exportul în Excel și fișierul electronic pentru SFS; importurile și taxarea inversă din documente proprii, nu de mână</li>
-                <li data-t="today.w3">Emiterea facturilor prin e-Factura: o factură înregistrată se trimite din Konta ca draft în SIA „e-Factura”, unde o semnează directorul; este încercată cu serviciul de test al SFS, iar din aplicație nu a fost emisă încă nicio factură reală</li>
+                <li data-t="today.w2">Declarația TVA12: exportul în Excel și fișierul electronic pentru SFS; importurile din documente proprii, nu de mână; taxarea inversă la cereale și la vânzător, pentru care instrucțiunea declarației nu numește încă o boxă</li>
+                <li data-t="today.w3">Emiterea facturilor prin e-Factura: o factură înregistrată se trimite din Konta ca draft în SIA „e-Factura”, unde o semnează directorul; este încercată cu serviciul de test al SFS, iar din aplicație nu a fost emisă încă nicio factură reală; o factură cu taxare inversă încă nu se trimite</li>
                 <li data-t="today.w4">Situațiile financiare: închiderea anului există, formularele și legătura conturilor cu rândurile lor încă nu</li>
                 <li data-t="today.w5">Declarațiile IPC21 și VEN12, regimurile IVAO și IT Park, registrul-jurnal de venituri și cheltuieli și impozitul pe venit al ÎI, creditele pe termen lung și în valută</li>
                 <li data-t="today.w6">Borderoul-șah, rulajele contului, termenele de plată ale facturilor și lista scadențelor</li>

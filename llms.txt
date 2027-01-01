@@ -37,6 +37,7 @@ In the demo you can start from Exemplu SRL, an invented company with a year of d
 - Acts of completed works, with their invoice or on their own, paid like an invoice, and several partial acts for one invoice
 - Proforma invoices, kept outside the books, made on request into a draft sales invoice that names them
 - The sales and purchase VAT registers
+- Reverse charge on invoice lines: electricity and gas between traders and, from 2027, cereals and oilseeds between VAT payers. The seller charges no VAT and the printed invoice carries the "Taxare inversa" note; for the buyer, Konta computes the VAT and posts it both as collected and as deductible
 - Bank receipts and payments, advances included, settling the partner's invoices and acts, and the partner statement
 - Balances and turnover by partner, printed and in Excel, and the reconciliation statement (act de verificare) with a partner, ready for both sides to sign
 - The cash desk: receipt and payment orders and the cash book, never below zero
@@ -49,7 +50,7 @@ In the demo you can start from Exemplu SRL, an invented company with a year of d
 - Stock by warehouse (accounts 211 and 217) at weighted average cost, FIFO or LIFO, the method chosen per item: receipts from purchase invoices, sales, issues, transfers and stocktakes; nothing leaves that is not there; the stock on a day and the stock turnover, printed and in Excel
 - Payroll by the cumulative method of Government Decision 697/2014: timesheets, leave, sick days paid by the employer, the payslip, a raise from mid-month by working days, and compensation for unused leave when someone leaves
 - Closing the month step by step (depreciation, payroll, the VAT statement, interest, prepaid expenses), with the registers checked against their accounts; reopening needs a reason and stays in the audit log
-- The month's TVA12 return, filled from invoices and advances, with the boxes Konta does not keep (imports, reverse charge, adjustments) entered by hand, shown and printed on SFS's blank as a draft to check
+- The month's TVA12 return, filled from invoices and advances, purchases of energy under reverse charge included, with the boxes Konta does not keep (imports, adjustments) entered by hand, shown and printed on SFS's blank as a draft to check
 - Closing the year: income and expenses into 351, the result into 333
 - Opening balances from a 1C trial balance, by partner too (.xlsx, .csv or pasted from Excel)
 - Accounting firms work in client companies through a mandate, with a role for each person, and see every client on one screen: deadlines, unresolved statement lines, missing details
@@ -64,10 +65,10 @@ In the demo you can start from Exemplu SRL, an invented company with a year of d
 
 ## In progress
 
-- The TVA12 return: Excel and the electronic file for SFS; imports and reverse charge from documents of their own rather than by hand
+- The TVA12 return: Excel and the electronic file for SFS; imports from documents of their own rather than by hand; reverse charge on cereals and on the seller's side, for which the return's instruction names no box yet
 - The chessboard turnover sheet (borderou-sah), an account's turnover, invoice payment terms and the ageing list
 - Konta's iPhone and Android apps, for app.konta.md accounts: sign-in, the menu and 22 of the web app's 32 pages, built natively (documents, receipts and payments, the cash desk, the journal, the reports), work in test builds for Android and iPhone; they are not in the stores yet
-- Issuing invoices through e-Factura: a posted invoice is sent from Konta as a draft to SIA e-Factura, where the director signs it; tried against SFS's test service, and no real invoice has been issued from the app yet
+- Issuing invoices through e-Factura: a posted invoice is sent from Konta as a draft to SIA e-Factura, where the director signs it; tried against SFS's test service, and no real invoice has been issued from the app yet; an invoice under reverse charge is not sent yet
 - Financial statements: the year-end closing exists, the forms and the mapping of accounts to their lines do not yet
 
 ## Not there yet
